@@ -1,15 +1,12 @@
 import { DataTypes } from 'sequelize';
 import sequelize from '../Utils/db.js';
 
-const Comment = sequelize.define('comments', {
+const Comments = sequelize.define('comments', {
   id: { type: DataTypes.UUID, primaryKey: true, defaultValue: DataTypes.UUIDV4 },
   assignment_id: { type: DataTypes.UUID },
   submission_id: { type: DataTypes.UUID },
-  parent_id: { type: DataTypes.UUID },
-
   author_user_id: { type: DataTypes.UUID },
   body: { type: DataTypes.TEXT, allowNull: false },
-  is_deleted: { type: DataTypes.BOOLEAN, defaultValue: false },
 }, {
     freezeTableName: true,
     timestamps: true,
@@ -27,4 +24,4 @@ const Comment = sequelize.define('comments', {
     },
 });
 
-export default Comment;
+export default Comments;
