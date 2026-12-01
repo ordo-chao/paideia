@@ -69,7 +69,7 @@ import assignmentRouter from './Routes/Assignments.route.js'
 import dynamicQuestionRouter from './Routes/Dynamic_Questions.route.js'
 import submissionRouter from './Routes/Submission.route.js'
 import questionResponsesRouter from './Routes/Question_Responses.route.js'
-
+import annoucementRouter from './Routes/Announcements.route.js'
 
 app.use('/user', userRouter);
 app.use('/student', studentRouter);
@@ -88,6 +88,7 @@ app.use('/assignments', assignmentRouter)
 app.use('/dynamicquestions', dynamicQuestionRouter)
 app.use('/submissions', submissionRouter)
 app.use('/questionresponses', questionResponsesRouter)
+app.use('/announcement' , annoucementRouter)
 
 
 

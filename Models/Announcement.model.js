@@ -12,6 +12,11 @@ const Announcement = sequelize.define('announcements', {
     type: DataTypes.ENUM('low', 'normal', 'high', 'urgent'),
     defaultValue: 'normal',
   },
+  type: {
+    type: DataTypes.ENUM('notification', 'email', 'paper'),
+    defaultValue: 'notification',
+  },
+  attachements: { type: DataTypes.ARRAY(DataTypes.STRING) },
   published_at: { type: DataTypes.DATE, defaultValue: DataTypes.NOW },
   expires_at: { type: DataTypes.DATE },
   is_published: { type: DataTypes.BOOLEAN, defaultValue: true },
