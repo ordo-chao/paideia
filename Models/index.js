@@ -5,7 +5,7 @@ import Assignments from './Assignment.model.js';
 import ClassLevels from './Class_Levels.model.js';
 import ClassStreams from './Class_Streams.model.js';
 import ClassSubjects from './Class_Subjects.model.js';
-import Comment from './Comment.model.js';
+import Comments from './Comment.model.js';
 import DormAssignments from './Dorm_Assignments.model.js';
 import DormBeds from './Dorm_Beds.model.js';
 import DormRooms from './Dorm_Rooms.model.js';
@@ -76,14 +76,14 @@ Parents.belongsTo(Users, {
   onDelete: 'CASCADE',
 });
 
-Token.belongsTo(Users , {
-    foreignKey: 'user_id',
+Token.belongsTo(Users, {
+  foreignKey: 'user_id',
   as: 'user',
   onDelete: 'CASCADE',
 })
 
-Users.hasMany(Token,{
-    foreignKey: 'user_id',
+Users.hasMany(Token, {
+  foreignKey: 'user_id',
   as: 'tokens',
   onDelete: 'CASCADE',
 })
@@ -366,6 +366,42 @@ Users.hasMany(Announcements, {
   onDelete: 'CASCADE',
 });
 
+Comments.belongsTo(Assignments, {
+  foreignKey: 'assignment_id',
+  as: 'assignments',
+  onDelete: 'CASCADE',
+})
+
+Assignments.hasMany(Comments, {
+  foreignKey: 'assignment_id',
+  as: 'comments',
+  onDelete: 'CASCADE',
+})
+
+Submissions.hasMany(Comments, {
+  foreignKey: 'submission_id',
+  as: 'comments',
+  onDelete: 'CASCADE',
+})
+
+Comments.belongsTo(Submissions, {
+    foreignKey: 'assignment_id',
+  as: 'submissions',
+  onDelete: 'CASCADE',
+})
+
+Comments.belongsTo(Users, {
+  foreignKey: 'author_user_id',
+  as: 'author',
+  onDelete: 'CASCADE',
+});
+
+Users.hasMany(Comments, {
+  foreignKey: 'author_user_id',
+  as: 'comments',
+  onDelete: 'CASCADE',
+});
+
 export {
   AcademicYears,
   Admins,
@@ -374,7 +410,7 @@ export {
   ClassLevels,
   ClassStreams,
   ClassSubjects,
-  Comment,
+  Comments,
   DormAssignments,
   DormBeds,
   DormRooms,

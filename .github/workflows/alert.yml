@@ -8,19 +8,83 @@ jobs:
   notify-discord:
     runs-on: ubuntu-latest
     steps:
-      - name: Send Discord Notification
+      - name: Resolve commit title and description
+        id: commit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          FULL: ${{ github.event.head_commit.message }}
+          AUTHOR: ${{ github.event.head_commit.author.name }}
+        run: |
+          if [ -z "$FULL" ]; then
+            FULL=$(git log -1 --pretty=%B)
+            AUTHOR=$(git log -1 --pretty=%an)
+          fi
+
+          TITLE=$(printf '%s\n' "$FULL" | head -n1)
+          BODY=$(printf '%s\n' "$FULL" | awk 'BEGIN{b=0} /^$/{b=1; next} b{print}')
+
+          if printf '%s' "$TITLE" | grep -q '^Merge pull request'; then
+            PR_JSON=$(gh api "repos/$REPO/commits/$SHA/pulls" 2>/dev/null || echo "[]")
+            PR_COUNT=$(echo "$PR_JSON" | jq 'length')
+
+            if [ "$PR_COUNT" -gt 0 ]; then
+              PR_TITLE=$(echo "$PR_JSON" | jq -r '.[0].title')
+              PR_BODY=$(echo "$PR_JSON" | jq -r '.[0].body // ""')
+              PR_NUM=$(echo "$PR_JSON" | jq -r '.[0].number')
+              PR_URL=$(echo "$PR_JSON" | jq -r '.[0].html_url')
+
+              [ -n "$PR_TITLE" ] && TITLE="$PR_TITLE"
+              [ -n "$PR_BODY" ] && BODY="$PR_BODY"
+
+              echo "pr_number=$PR_NUM" >> "$GITHUB_OUTPUT"
+              echo "pr_url=$PR_URL" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+
+          [ -z "$TITLE" ] && TITLE="(no title)"
+          [ -z "$BODY" ] && BODY="(no description)"
+          [ -z "$AUTHOR" ] && AUTHOR="(unknown)"
+
+          MAX_LEN=1000
+          if [ "${#BODY}" -gt "$MAX_LEN" ]; then
+            DISCORD_BODY="${BODY:0:$MAX_LEN}… *(truncated, see GitHub release/PR)*"
+          else
+            DISCORD_BODY="$BODY"
+          fi
+
+          {
+            echo "title<<EOF"
+            echo "$TITLE"
+            echo "EOF"
+
+            echo "body<<EOF"
+            echo "$BODY"
+            echo "EOF"
+
+            echo "discord_body<<EOF"
+            echo "$DISCORD_BODY"
+            echo "EOF"
+
+            echo "author<<EOF"
+            echo "$AUTHOR"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+      - name: Send Discord Notification (Release Ready)
         uses: Ilshidur/action-discord@master
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         with:
           args: |
-            **@here stay alert because there is a deployment to main**
-            **New push to ${{ github.repository }}**
-            **Pusher**: `${{ github.actor }}`
+            **@here New Version release is ready**
+            **App**: `${{ github.repository }}`
+            **Release**: `${{ steps.version_tag.outputs.TAG }}`
             **Branch**: `${{ github.ref_name }}`
             **Commit**: `${{ github.sha }}`
-            **Message**: `${{ github.event.head_commit.message }}`
-            **Repo**: [${{ github.repository }}](${{ github.server_url }}/${{ github.repository }}/tree/${{ github.ref_name }})
-            **Author**: `${{ github.event.head_commit.author.name }}`
+            **Author**: `${{ steps.commit.outputs.author }}`
+            **Title**: ${{ steps.commit.outputs.title }}
 
-            [View Commit](${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }})
+            **Description**:
+            ${{ steps.commit.outputs.discord_body }}
