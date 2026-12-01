@@ -1,6 +1,6 @@
 import AcademicYears from './Academic_Years.model.js';
 import Admins from './Admins.model.js';
-import Announcement from './Announcement.model.js';
+import Announcements from './Announcement.model.js';
 import Assignments from './Assignment.model.js';
 import ClassLevels from './Class_Levels.model.js';
 import ClassStreams from './Class_Streams.model.js';
@@ -330,10 +330,46 @@ DynamicQuestions.hasMany(QuestionResponses, {
   onDelete: 'CASCADE',
 });
 
+Announcements.belongsTo(ClassSubjects, {
+  foreignKey: 'class_subject_id',
+  as: 'classSubjects',
+  onDelete: 'CASCADE',
+});
+
+ClassSubjects.hasMany(Announcements, {
+  foreignKey: 'class_subject_id',
+  as: 'announcements',
+  onDelete: 'CASCADE',
+});
+
+Announcements.belongsTo(ClassStreams, {
+  foreignKey: 'class_stream_id',
+  as: 'classStreams',
+  onDelete: 'CASCADE',
+});
+
+ClassStreams.hasMany(Announcements, {
+  foreignKey: 'class_stream_id',
+  as: 'announcements',
+  onDelete: 'CASCADE',
+});
+
+Announcements.belongsTo(Users, {
+  foreignKey: 'author_id',
+  as: 'author',
+  onDelete: 'CASCADE',
+});
+
+Users.hasMany(Announcements, {
+  foreignKey: 'author_id',
+  as: 'announcements',
+  onDelete: 'CASCADE',
+});
+
 export {
   AcademicYears,
   Admins,
-  Announcement,
+  Announcements,
   Assignments,
   ClassLevels,
   ClassStreams,
