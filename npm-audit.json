@@ -1,26 +1,6 @@
 {
   "auditReportVersion": 2,
   "vulnerabilities": {
-    "@istanbuljs/load-nyc-config": {
-      "name": "@istanbuljs/load-nyc-config",
-      "severity": "moderate",
-      "isDirect": false,
-      "via": [
-        "js-yaml"
-      ],
-      "effects": [
-        "babel-plugin-istanbul"
-      ],
-      "range": "*",
-      "nodes": [
-        "node_modules/@istanbuljs/load-nyc-config"
-      ],
-      "fixAvailable": {
-        "name": "babel-jest",
-        "version": "25.0.0",
-        "isSemVerMajor": true
-      }
-    },
     "@jest/core": {
       "name": "@jest/core",
       "severity": "moderate",
@@ -38,13 +18,13 @@
         "jest",
         "jest-cli"
       ],
-      "range": ">=25.1.0",
+      "range": ">=30.5.0",
       "nodes": [
         "node_modules/@jest/core"
       ],
       "fixAvailable": {
         "name": "jest",
-        "version": "25.0.0",
+        "version": "30.4.2",
         "isSemVerMajor": true
       }
     },
@@ -59,13 +39,13 @@
         "@jest/globals",
         "jest-circus"
       ],
-      "range": "*",
+      "range": ">=30.5.0",
       "nodes": [
         "node_modules/@jest/expect"
       ],
       "fixAvailable": {
         "name": "jest",
-        "version": "25.0.0",
+        "version": "30.4.2",
         "isSemVerMajor": true
       }
     },
@@ -79,13 +59,13 @@
       "effects": [
         "jest-runtime"
       ],
-      "range": ">=28.0.0-alpha.0",
+      "range": ">=30.5.0",
       "nodes": [
         "node_modules/@jest/globals"
       ],
       "fixAvailable": {
         "name": "jest",
-        "version": "25.0.0",
+        "version": "30.4.2",
         "isSemVerMajor": true
       }
     },
@@ -96,12 +76,18 @@
       "via": [
         "@jest/transform"
       ],
-      "effects": [],
-      "range": ">=25.1.0",
+      "effects": [
+        "@jest/core"
+      ],
+      "range": ">=30.5.0",
       "nodes": [
         "node_modules/@jest/reporters"
       ],
-      "fixAvailable": true
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      }
     },
     "@jest/transform": {
       "name": "@jest/transform",
@@ -113,37 +99,18 @@
       "effects": [
         "@jest/core",
         "@jest/reporters",
+        "babel-jest",
         "jest-runner",
         "jest-runtime",
         "jest-snapshot"
       ],
-      "range": ">=25.1.0",
+      "range": ">=30.5.0",
       "nodes": [
         "node_modules/@jest/transform"
       ],
       "fixAvailable": {
-        "name": "jest",
-        "version": "25.0.0",
-        "isSemVerMajor": true
-      }
-    },
-    "argparse": {
-      "name": "argparse",
-      "severity": "moderate",
-      "isDirect": false,
-      "via": [
-        "sprintf-js"
-      ],
-      "effects": [
-        "js-yaml"
-      ],
-      "range": "1.0.0 - 1.0.10",
-      "nodes": [
-        "node_modules/argparse"
-      ],
-      "fixAvailable": {
         "name": "babel-jest",
-        "version": "25.0.0",
+        "version": "30.4.1",
         "isSemVerMajor": true
       }
     },
@@ -158,13 +125,13 @@
       "effects": [
         "jest-config"
       ],
-      "range": ">=25.1.0",
+      "range": ">=30.5.0",
       "nodes": [
         "node_modules/babel-jest"
       ],
       "fixAvailable": {
         "name": "babel-jest",
-        "version": "25.0.0",
+        "version": "30.4.1",
         "isSemVerMajor": true
       }
     },
@@ -173,74 +140,134 @@
       "severity": "moderate",
       "isDirect": false,
       "via": [
-        "@istanbuljs/load-nyc-config"
+        "test-exclude"
       ],
       "effects": [
         "@jest/transform",
         "babel-jest"
       ],
-      "range": ">=6.0.0-beta.0",
+      "range": ">=8.0.0",
       "nodes": [
         "node_modules/babel-plugin-istanbul"
       ],
       "fixAvailable": {
         "name": "babel-jest",
-        "version": "25.0.0",
+        "version": "30.4.1",
         "isSemVerMajor": true
       }
     },
-    "braces": {
-      "name": "braces",
+    "body-parser": {
+      "name": "body-parser",
       "severity": "high",
       "isDirect": false,
       "via": [
         {
-          "source": 1240992,
-          "name": "braces",
-          "dependency": "braces",
-          "title": "braces vulnerable to stack-exhaustion denial of service through deeply nested patterns",
-          "url": "https://github.com/advisories/GHSA-vfj7-8cjw-p6xm",
+          "source": 1243074,
+          "name": "body-parser",
+          "dependency": "body-parser",
+          "title": "body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body",
+          "url": "https://github.com/advisories/GHSA-27r3-jxmh-p828",
           "severity": "high",
           "cwe": [
-            "CWE-674"
+            "CWE-248"
           ],
           "cvss": {
             "score": 7.5,
             "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
           },
-          "range": "<=3.0.3"
+          "range": ">=2.0.0 <2.4.0"
         }
       ],
-      "effects": [
-        "chokidar"
-      ],
-      "range": "*",
+      "effects": [],
+      "range": "2.0.0 - 2.3.0",
       "nodes": [
-        "node_modules/braces"
+        "node_modules/body-parser"
       ],
-      "fixAvailable": {
-        "name": "nodemon",
-        "version": "1.14.10",
-        "isSemVerMajor": true
-      }
+      "fixAvailable": true
     },
-    "chokidar": {
-      "name": "chokidar",
-      "severity": "high",
+    "cross-spawn": {
+      "name": "cross-spawn",
+      "severity": "critical",
       "isDirect": false,
       "via": [
-        "braces"
+        {
+          "source": 1250823,
+          "name": "cross-spawn",
+          "dependency": "cross-spawn",
+          "title": "cross-spawn: Command injection on Windows when spawning batch files",
+          "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+          "severity": "critical",
+          "cwe": [
+            "CWE-78"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.0.0 <7.1.0"
+        }
+      ],
+      "effects": [],
+      "range": "7.0.0 - 7.0.6",
+      "nodes": [
+        "node_modules/cross-spawn"
+      ],
+      "fixAvailable": true
+    },
+    "glob": {
+      "name": "glob",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1250742,
+          "name": "glob",
+          "dependency": "glob",
+          "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+          "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=9.0.0 <13.0.7"
+        },
+        {
+          "source": 1250818,
+          "name": "glob",
+          "dependency": "glob",
+          "title": "Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern`",
+          "url": "https://github.com/advisories/GHSA-qxr8-q827-836c",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400",
+            "CWE-405",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=13.0.5 <=14.0.5"
+        },
+        "minimatch"
       ],
       "effects": [
-        "nodemon"
+        "node-pg-migrate",
+        "test-exclude"
       ],
-      "range": "2.0.0 - 3.6.0",
+      "range": "9.0.0 - 14.0.5",
       "nodes": [
-        "node_modules/chokidar"
+        "node_modules/glob",
+        "node_modules/node-pg-migrate/node_modules/glob",
+        "node_modules/test-exclude/node_modules/glob"
       ],
       "fixAvailable": {
-        "name": "nodemon",
-        "version": "1.14.10",
+        "name": "node-pg-migrate",
+        "version": "9.0.0",
         "isSemVerMajor": true
       }
     },
@@ -253,13 +280,13 @@
         "jest-cli"
       ],
       "effects": [],
-      "range": ">=25.1.0",
+      "range": ">=30.5.0",
       "nodes": [
         "node_modules/jest"
       ],
       "fixAvailable": {
         "name": "jest",
-        "version": "25.0.0",
+        "version": "30.4.2",
         "isSemVerMajor": true
       }
     },
@@ -275,11 +302,15 @@
       "effects": [
         "jest-config"
       ],
-      "range": ">=25.2.4",
+      "range": ">=30.5.0",
       "nodes": [
         "node_modules/jest-circus"
       ],
-      "fixAvailable": true
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      }
     },
     "jest-cli": {
       "name": "jest-cli",
@@ -289,12 +320,18 @@
         "@jest/core",
         "jest-config"
       ],
-      "effects": [],
-      "range": ">=25.1.0",
+      "effects": [
+        "jest"
+      ],
+      "range": ">=30.5.0",
       "nodes": [
         "node_modules/jest-cli"
       ],
-      "fixAvailable": true
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      }
     },
     "jest-config": {
       "name": "jest-config",
@@ -305,12 +342,19 @@
         "jest-circus",
         "jest-runner"
       ],
-      "effects": [],
-      "range": ">=25.1.0",
+      "effects": [
+        "@jest/core",
+        "jest-cli"
+      ],
+      "range": ">=30.5.0",
       "nodes": [
         "node_modules/jest-config"
       ],
-      "fixAvailable": true
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      }
     },
     "jest-resolve-dependencies": {
       "name": "jest-resolve-dependencies",
@@ -319,12 +363,18 @@
       "via": [
         "jest-snapshot"
       ],
-      "effects": [],
-      "range": ">=27.0.0-next.0",
+      "effects": [
+        "@jest/core"
+      ],
+      "range": ">=30.5.0",
       "nodes": [
         "node_modules/jest-resolve-dependencies"
       ],
-      "fixAvailable": true
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      }
     },
     "jest-runner": {
       "name": "jest-runner",
@@ -338,13 +388,13 @@
         "@jest/core",
         "jest-config"
       ],
-      "range": ">=25.1.0",
+      "range": ">=30.5.0",
       "nodes": [
         "node_modules/jest-runner"
       ],
       "fixAvailable": {
         "name": "jest",
-        "version": "25.0.0",
+        "version": "30.4.2",
         "isSemVerMajor": true
       }
     },
@@ -358,16 +408,17 @@
         "jest-snapshot"
       ],
       "effects": [
+        "@jest/core",
         "jest-circus",
         "jest-runner"
       ],
-      "range": ">=25.1.0",
+      "range": ">=30.5.0",
       "nodes": [
         "node_modules/jest-runtime"
       ],
       "fixAvailable": {
         "name": "jest",
-        "version": "25.0.0",
+        "version": "30.4.2",
         "isSemVerMajor": true
       }
     },
@@ -379,211 +430,186 @@
         "@jest/transform"
       ],
       "effects": [
+        "@jest/core",
         "@jest/expect",
         "jest-circus",
         "jest-resolve-dependencies",
         "jest-runtime"
       ],
-      "range": ">=27.0.0-next.0",
+      "range": ">=30.5.0",
       "nodes": [
         "node_modules/jest-snapshot"
       ],
       "fixAvailable": {
         "name": "jest",
-        "version": "25.0.0",
+        "version": "30.4.2",
         "isSemVerMajor": true
       }
     },
-    "js-yaml": {
-      "name": "js-yaml",
+    "minimatch": {
+      "name": "minimatch",
       "severity": "moderate",
       "isDirect": false,
       "via": [
-        "argparse"
+        {
+          "source": 1244623,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch has potential denial of service via globparts amplification",
+          "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-405"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.0.0 <11.0.1"
+        },
+        {
+          "source": 1251034,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+          },
+          "range": ">=7.4.0 <=11.0.7"
+        }
       ],
       "effects": [
-        "@istanbuljs/load-nyc-config"
+        "glob",
+        "nodemon",
+        "test-exclude"
       ],
-      "range": "3.2.7 - 3.15.2",
+      "range": "7.0.0 - 11.0.7",
       "nodes": [
-        "node_modules/js-yaml"
+        "node_modules/minimatch",
+        "node_modules/test-exclude/node_modules/glob/node_modules/minimatch"
       ],
       "fixAvailable": {
-        "name": "babel-jest",
-        "version": "25.0.0",
+        "name": "node-pg-migrate",
+        "version": "9.0.0",
+        "isSemVerMajor": true
+      }
+    },
+    "multer": {
+      "name": "multer",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        {
+          "source": 1243083,
+          "name": "multer",
+          "dependency": "multer",
+          "title": "multer vulnerable to Denial of Service via a pending asynchronous fileFilter after request teardown",
+          "url": "https://github.com/advisories/GHSA-q7qp-rjg7-q26m",
+          "severity": "high",
+          "cwe": [
+            "CWE-248",
+            "CWE-404"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=2.0.0 <2.5.0"
+        }
+      ],
+      "effects": [],
+      "range": "2.0.0 - 2.4.0",
+      "nodes": [
+        "node_modules/multer"
+      ],
+      "fixAvailable": true
+    },
+    "node-pg-migrate": {
+      "name": "node-pg-migrate",
+      "severity": "moderate",
+      "isDirect": true,
+      "via": [
+        "glob"
+      ],
+      "effects": [],
+      "range": "7.7.0-rc.0 - 9.0.0-alpha.12",
+      "nodes": [
+        "node_modules/node-pg-migrate"
+      ],
+      "fixAvailable": {
+        "name": "node-pg-migrate",
+        "version": "9.0.0",
         "isSemVerMajor": true
       }
     },
     "nodemon": {
       "name": "nodemon",
-      "severity": "high",
-      "isDirect": true,
-      "via": [
-        "chokidar"
-      ],
-      "effects": [],
-      "range": "0.0.0-development || >=1.14.11",
-      "nodes": [
-        "node_modules/nodemon"
-      ],
-      "fixAvailable": {
-        "name": "nodemon",
-        "version": "1.14.10",
-        "isSemVerMajor": true
-      }
-    },
-    "sequelize": {
-      "name": "sequelize",
       "severity": "moderate",
       "isDirect": true,
       "via": [
-        "uuid"
+        "minimatch"
       ],
       "effects": [],
-      "range": "0.0.0-development || >=3.30.1",
+      "range": ">=3.1.12",
       "nodes": [
-        "node_modules/sequelize"
+        "node_modules/nodemon"
       ],
-      "fixAvailable": {
-        "name": "sequelize",
-        "version": "3.30.0",
-        "isSemVerMajor": true
-      }
+      "fixAvailable": true
     },
-    "sharp": {
-      "name": "sharp",
-      "severity": "high",
-      "isDirect": true,
-      "via": [
-        {
-          "source": 1124066,
-          "name": "sharp",
-          "dependency": "sharp",
-          "title": "sharp inherited vulnerabilities in libvips: CVE-2026-33327, CVE-2026-33328, CVE-2026-35590, CVE-2026-35591",
-          "url": "https://github.com/advisories/GHSA-f88m-g3jw-g9cj",
-          "severity": "high",
-          "cwe": [
-            "CWE-1395"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": "<0.35.0"
-        },
-        {
-          "source": 1193725,
-          "name": "sharp",
-          "dependency": "sharp",
-          "title": "sharp: Vulnerabilities in libheif: GHSA-g89c-p67h-r497 and GHSA-2jg2-4ch7-h545",
-          "url": "https://github.com/advisories/GHSA-rgj7-g3m4-5g8c",
-          "severity": "high",
-          "cwe": [
-            "CWE-122"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": "<0.35.4"
-        },
-        {
-          "source": 1241331,
-          "name": "sharp",
-          "dependency": "sharp",
-          "title": "sharp : Vulnerability in librsvg dependency CVE-2026-96889",
-          "url": "https://github.com/advisories/GHSA-wq5f-xc86-pv6w",
-          "severity": "high",
-          "cwe": [
-            "CWE-416",
-            "CWE-1395"
-          ],
-          "cvss": {
-            "score": 0,
-            "vectorString": null
-          },
-          "range": "<0.35.5"
-        }
-      ],
-      "effects": [],
-      "range": "<=0.35.5-rc.1",
-      "nodes": [
-        "node_modules/sharp"
-      ],
-      "fixAvailable": {
-        "name": "sharp",
-        "version": "0.35.5",
-        "isSemVerMajor": true
-      }
-    },
-    "sprintf-js": {
-      "name": "sprintf-js",
+    "qs": {
+      "name": "qs",
       "severity": "moderate",
       "isDirect": false,
       "via": [
         {
-          "source": 1241202,
-          "name": "sprintf-js",
-          "dependency": "sprintf-js",
-          "title": "sprintf-js vulnerable to denial of service through unbounded precision specifiers",
-          "url": "https://github.com/advisories/GHSA-hp3w-g68c-fv3c",
+          "source": 1243687,
+          "name": "qs",
+          "dependency": "qs",
+          "title": "qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)",
+          "url": "https://github.com/advisories/GHSA-6pq8-jhm2-2vcw",
           "severity": "moderate",
           "cwe": [
-            "CWE-1284"
+            "CWE-248",
+            "CWE-704"
           ],
           "cvss": {
             "score": 5.3,
             "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
           },
-          "range": "<=1.1.3"
+          "range": ">=6.7.0 <=6.16.0"
         }
       ],
-      "effects": [
-        "argparse"
-      ],
-      "range": "*",
+      "effects": [],
+      "range": "6.7.0 - 6.16.0",
       "nodes": [
-        "node_modules/sprintf-js"
+        "node_modules/qs"
       ],
-      "fixAvailable": {
-        "name": "babel-jest",
-        "version": "25.0.0",
-        "isSemVerMajor": true
-      }
+      "fixAvailable": true
     },
-    "uuid": {
-      "name": "uuid",
+    "test-exclude": {
+      "name": "test-exclude",
       "severity": "moderate",
       "isDirect": false,
       "via": [
-        {
-          "source": 1119441,
-          "name": "uuid",
-          "dependency": "uuid",
-          "title": "uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided",
-          "url": "https://github.com/advisories/GHSA-w5hq-g745-h8pq",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-787",
-            "CWE-1285"
-          ],
-          "cvss": {
-            "score": 7.5,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
-          },
-          "range": "<11.1.1"
-        }
+        "glob",
+        "minimatch"
       ],
       "effects": [
-        "sequelize"
+        "babel-plugin-istanbul"
       ],
-      "range": "<11.1.1",
+      "range": ">=7.0.0",
       "nodes": [
-        "node_modules/uuid"
+        "node_modules/test-exclude"
       ],
       "fixAvailable": {
-        "name": "sequelize",
-        "version": "3.30.0",
+        "name": "babel-jest",
+        "version": "30.4.1",
         "isSemVerMajor": true
       }
     }
@@ -593,17 +619,17 @@
       "info": 0,
       "low": 0,
       "moderate": 21,
-      "high": 4,
-      "critical": 0,
-      "total": 25
+      "high": 2,
+      "critical": 1,
+      "total": 24
     },
     "dependencies": {
-      "prod": 342,
-      "dev": 387,
-      "optional": 51,
+      "prod": 354,
+      "dev": 435,
+      "optional": 80,
       "peer": 0,
       "peerOptional": 0,
-      "total": 754
+      "total": 816
     }
   }
 }
