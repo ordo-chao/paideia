@@ -10,18 +10,18 @@ import {
 } from "../Controllers/User.controller.js";
 
 const router = express.Router();
-import {verifyToken} from "../Utils/JWT.js";
-
+import {verifyToken} from "../Middleware/Auth.Middleware.js";
+import {globalRateLimiter , authRateLimiter} from "../Middleware/Rate_Limiter.Middleware.js"
 // router.use(verifyToken);
 
-router.post("/login", loginUserController);
-router.get("/profile", verifyToken, getUserProfileController);
+router.post("/login", authRateLimiter, loginUserController);
+router.get("/profile", globalRateLimiter, verifyToken, getUserProfileController);
 
-router.post("/register", createUserController);
-router.get("/get/:id", verifyToken, getUserByIdController);
-router.put("/", verifyToken, updateUserController);
-router.delete("/", verifyToken, deleteUserController);
-router.get("/all", verifyToken, getUsersController);
+router.post("/register",authRateLimiter, createUserController);
+router.get("/get/:id",authRateLimiter, verifyToken, getUserByIdController);
+router.put("/",authRateLimiter, verifyToken, updateUserController);
+router.delete("/",authRateLimiter, verifyToken, deleteUserController);
+router.get("/all",authRateLimiter, verifyToken, getUsersController);
 
 
 export default router;

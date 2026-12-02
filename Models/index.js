@@ -402,6 +402,18 @@ Users.hasMany(Comments, {
   onDelete: 'CASCADE',
 });
 
+Dormitorys.belongsTo(Users, {
+  foreignKey: 'warden_id',
+  as: 'warden',
+  onDelete: 'CASCADE',
+});
+
+Users.hasMany(Dormitorys, {
+  foreignKey: 'warden_id',
+  as: 'dormitorys',
+  onDelete: 'CASCADE',
+});
+
 export {
   AcademicYears,
   Admins,

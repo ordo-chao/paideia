@@ -1,7 +1,7 @@
 // Repositories/tokenRepository.js
 import { Token } from '../Models/index.js';
 import { Op } from 'sequelize';
-import crypto from 'crypto';
+import crypto from 'node:crypto';
 
 export const createTokenRepository = async (data) => {
   try {
