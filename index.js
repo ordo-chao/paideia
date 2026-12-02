@@ -71,6 +71,7 @@ import submissionRouter from './Routes/Submission.route.js'
 import questionResponsesRouter from './Routes/Question_Responses.route.js'
 import annoucementRouter from './Routes/Announcements.route.js'
 import commentRouter from './Routes/Comments.route.js'
+import dormitoryRouter from './Routes/Dormitorys.route.js'
 
 app.use('/user', userRouter);
 app.use('/student', studentRouter);
@@ -91,6 +92,7 @@ app.use('/submissions', submissionRouter)
 app.use('/questionresponses', questionResponsesRouter)
 app.use('/announcement' , annoucementRouter)
 app.use('/comment' , commentRouter)
+app.use('/domitory', dormitoryRouter)
 
 
 

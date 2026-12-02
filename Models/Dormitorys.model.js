@@ -39,6 +39,7 @@ const Dormitorys = sequelize.define(
     },
     is_active: {
       type: DataTypes.BOOLEAN,
+      defaultValue: true,
       allowNull: false
     },
     created_at: {
