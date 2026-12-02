@@ -11,9 +11,10 @@ import {
 
 
 const router = express.Router();
-import {verifyToken} from "../Utils/JWT.js";
-
+import {verifyToken} from "../Middleware/Auth.Middleware.js";
 router.use(verifyToken);
+import {globalRateLimiter} from "../Middleware/Rate_Limiter.Middleware.js"
+router.use(globalRateLimiter)
 
 router.post("/create", createDynamicQuestionController);
 router.get("/get/:id", getDynamicQuestionByIdController);
