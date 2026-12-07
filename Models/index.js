@@ -414,6 +414,18 @@ Users.hasMany(Dormitorys, {
   onDelete: 'CASCADE',
 });
 
+DormRooms.belongsTo(Dormitorys, {
+  foreignKey: 'dorm_id',
+  as: 'dorm',
+  onDelete: 'CASCADE',
+});
+
+Dormitorys.hasMany(DormRooms, {
+  foreignKey: 'dorm_id',
+  as: 'dorm_room',
+  onDelete: 'CASCADE',
+});
+
 export {
   AcademicYears,
   Admins,
