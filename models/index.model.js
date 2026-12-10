@@ -426,14 +426,16 @@ Dormitorys.hasMany(DormRooms, {
   onDelete: 'CASCADE',
 });
 
-DormRooms.belongsTo(DormBeds, {
+DormRooms.hasMany(DormBeds, {
   foreignKey: 'room_id',
-  as: 'dorm_bed',
+  sourceKey: 'id',
+  as: 'dorm_beds',
   onDelete: 'CASCADE',
 });
 
-DormBeds.hasMany(DormRooms, {
+DormBeds.belongsTo(DormRooms, {
   foreignKey: 'room_id',
+  targetKey: 'id',
   as: 'dorm_room',
   onDelete: 'CASCADE',
 });

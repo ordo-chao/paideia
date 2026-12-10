@@ -73,6 +73,7 @@ import annoucementRouter from './routes/announcements.route.js'
 import commentRouter from './routes/comments.route.js'
 import dormitoryRouter from './routes/dormitorys.route.js'
 import dormRoomRouter from './routes/dorm_rooms.route.js'
+import dormbedRouter from './routes/dorm_beds.route.js'
 
 app.use('/user', userRouter);
 app.use('/student', studentRouter);
@@ -95,6 +96,7 @@ app.use('/announcement' , annoucementRouter)
 app.use('/comment' , commentRouter)
 app.use('/domitory', dormitoryRouter)
 app.use('/dormroom' , dormRoomRouter)
+app.use('/dormbed', dormbedRouter)
 
 
 
