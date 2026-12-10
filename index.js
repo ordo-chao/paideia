@@ -1,11 +1,11 @@
 import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
-import sequelize from './Utils/db.js';
+import sequelize from './utils/db.util.js';
 import path from 'path';
 import pinoHttp from 'pino-http';
-import './Models/index.js';
-import { logger } from './Utils/logger.js';
+import './models/index.model.js';
+import { logger } from './utils/logger.util.js';
 const log = logger.child({});
 dotenv.config();
 
@@ -52,27 +52,28 @@ app.get("/", (req, res) => {
   res.status(200).json({});
 });
 
-import userRouter from './Routes/User.route.js';
-import studentRouter from './Routes/Student.route.js';
-import teacherRouter from './Routes/Teacher.route.js';
-import parentRouter from './Routes/Parent.route.js';
-import adminRouter from './Routes/Admin.route.js';
-import passwordRoute from './Routes/Password.route.js'
-import academicyearRouter from './Routes/Academic_Years.route.js'
-import termsRouter from './Routes/Terms.route.js'
-import classlevelsRouter from './Routes/Class_Levels.route.js'
-import classstreamsRouter from './Routes/Class_Streams.route.js'
-import subjectsRouter from './Routes/Subjects.route.js'
-import classsubjectsRouter from './Routes/Class_Subjects.route.js'
-import enrollmentsRouter from './Routes/Enrollments.route.js'
-import assignmentRouter from './Routes/Assignments.route.js'
-import dynamicQuestionRouter from './Routes/Dynamic_Questions.route.js'
-import submissionRouter from './Routes/Submission.route.js'
-import questionResponsesRouter from './Routes/Question_Responses.route.js'
-import annoucementRouter from './Routes/Announcements.route.js'
-import commentRouter from './Routes/Comments.route.js'
-import dormitoryRouter from './Routes/Dormitorys.route.js'
-import dormRoomRouter from './Routes/DormRooms.route.js'
+import userRouter from './routes/users.route.js';
+import studentRouter from './routes/students.route.js';
+import teacherRouter from './routes/teachers.route.js';
+import parentRouter from './routes/parents.route.js';
+import adminRouter from './routes/admins.route.js';
+import passwordRoute from './routes/passwords.route.js'
+import academicyearRouter from './routes/academic_years.route.js'
+import termsRouter from './routes/terms.route.js'
+import classlevelsRouter from './routes/class_levels.route.js'
+import classstreamsRouter from './routes/class_streams.route.js'
+import subjectsRouter from './routes/subjects.route.js'
+import classsubjectsRouter from './routes/class_subjects.route.js'
+import enrollmentsRouter from './routes/enrollments.route.js'
+import assignmentRouter from './routes/assignments.route.js'
+import dynamicQuestionRouter from './routes/dynamic_questions.route.js'
+import submissionRouter from './routes/submissions.route.js'
+import questionResponsesRouter from './routes/question_responses.route.js'
+import annoucementRouter from './routes/announcements.route.js'
+import commentRouter from './routes/comments.route.js'
+import dormitoryRouter from './routes/dormitorys.route.js'
+import dormRoomRouter from './routes/dorm_rooms.route.js'
+import dormbedRouter from './routes/dorm_beds.route.js'
 
 app.use('/user', userRouter);
 app.use('/student', studentRouter);
@@ -95,6 +96,7 @@ app.use('/announcement' , annoucementRouter)
 app.use('/comment' , commentRouter)
 app.use('/domitory', dormitoryRouter)
 app.use('/dormroom' , dormRoomRouter)
+app.use('/dormbed', dormbedRouter)
 
 
 
