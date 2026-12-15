@@ -12,8 +12,8 @@ import DormRooms from './dorm_rooms.model.js';
 import Dormitorys from './dormitorys.model.js';
 import DynamicQuestions from './dynamic_question.model.js';
 import Enrollments from './enrollments.model.js';
-import Feedback from './feedback.model.js';
-import Grade from './grade.model.js';
+import Feedbacks from './feedback.model.js';
+import Grades from './grade.model.js';
 import LearningMaterial from './learning_material.model.js';
 import MaterialView from './material_view.model.js';
 import Parents from './parents.model.js';
@@ -484,6 +484,135 @@ Terms.hasMany(DormAssignments, {
   onDelete: 'CASCADE',
 });
 
+/* ---------------- Feedbacks relationships ---------------- */
+
+// Feedbacks ↔ Grade
+Feedbacks.belongsTo(Grades, {
+  foreignKey: 'grade_id',
+  as: 'grade',
+  onDelete: 'CASCADE',
+});
+
+Grades.hasMany(Feedbacks, {
+  foreignKey: 'grade_id',
+  as: 'feedbackss',
+  onDelete: 'CASCADE',
+});
+
+
+// Feedbacks ↔ Submissions
+Feedbacks.belongsTo(Submissions, {
+  foreignKey: 'submission_id',
+  as: 'submission',
+  onDelete: 'CASCADE',
+});
+
+Submissions.hasMany(Feedbacks, {
+  foreignKey: 'submission_id',
+  as: 'feedbackss',
+  onDelete: 'CASCADE',
+});
+
+
+// Feedbacks ↔ Users
+Feedbacks.belongsTo(Users, {
+  foreignKey: 'user_id',
+  as: 'teacher',
+  onDelete: 'CASCADE',
+});
+
+Users.hasMany(Feedbacks, {
+  foreignKey: 'user_id',
+  as: 'feedbackss',
+  onDelete: 'CASCADE',
+});
+
+/* ---------------- Grade relationships ---------------- */
+
+// Grade ↔ Students
+Grades.belongsTo(Students, {
+  foreignKey: 'student_id',
+  as: 'student',
+  onDelete: 'CASCADE',
+});
+
+Students.hasMany(Grades, {
+  foreignKey: 'student_id',
+  as: 'grades',
+  onDelete: 'CASCADE',
+});
+
+
+// Grade ↔ ClassSubjects
+Grades.belongsTo(ClassSubjects, {
+  foreignKey: 'class_subject_id',
+  as: 'classSubject',
+  onDelete: 'CASCADE',
+});
+
+ClassSubjects.hasMany(Grades, {
+  foreignKey: 'class_subject_id',
+  as: 'grades',
+  onDelete: 'CASCADE',
+});
+
+
+// Grade ↔ Terms
+Grades.belongsTo(Terms, {
+  foreignKey: 'term_id',
+  as: 'term',
+  onDelete: 'CASCADE',
+});
+
+Terms.hasMany(Grades, {
+  foreignKey: 'term_id',
+  as: 'grades',
+  onDelete: 'CASCADE',
+});
+
+
+// Grade ↔ Assignments
+Grades.belongsTo(Assignments, {
+  foreignKey: 'assignment_id',
+  as: 'assignment',
+  onDelete: 'CASCADE',
+});
+
+Assignments.hasMany(Grades, {
+  foreignKey: 'assignment_id',
+  as: 'grades',
+  onDelete: 'CASCADE',
+});
+
+
+// Grade ↔ Submissions
+Grades.belongsTo(Submissions, {
+  foreignKey: 'submission_id',
+  as: 'submission',
+  onDelete: 'CASCADE',
+});
+
+Submissions.hasOne(Grades, {
+  foreignKey: 'submission_id',
+  as: 'grade',
+  onDelete: 'CASCADE',
+});
+
+
+// Grade ↔ Teachers (graded_by)
+Grades.belongsTo(Teachers, {
+  foreignKey: 'graded_by',
+  as: 'grader',
+  onDelete: 'SET NULL',
+});
+
+Teachers.hasMany(Grades, {
+  foreignKey: 'graded_by',
+  as: 'gradedSubmissions',
+  onDelete: 'SET NULL',
+});
+
+
 
 export {
   AcademicYears,
@@ -500,8 +629,8 @@ export {
   Dormitorys,
   DynamicQuestions,
   Enrollments,
-  Feedback,
-  Grade,
+  Feedbacks,
+  Grades,
   LearningMaterial,
   MaterialView,
   Parents,

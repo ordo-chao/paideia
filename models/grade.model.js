@@ -7,8 +7,8 @@ const Grade = sequelize.define('grades', {
   student_id: { type: DataTypes.UUID, allowNull: false },
   class_subject_id: { type: DataTypes.UUID, allowNull: false },
   term_id: { type: DataTypes.UUID, allowNull: false },
-  assignment_id: { type: DataTypes.UUID, allowNull: false },
-  submission_id: { type: DataTypes.UUID, allowNull: false },
+  assignment_id: { type: DataTypes.UUID, allowNull: true },
+  submission_id: { type: DataTypes.UUID, allowNull: true },
 
   score: { type: DataTypes.FLOAT },
   max_score: { type: DataTypes.FLOAT },
