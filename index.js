@@ -77,6 +77,7 @@ import dormRoomRouter from './routes/dorm_rooms.route.js'
 import dormbedRouter from './routes/dorm_beds.route.js'
 import dormAssignmentRouter from './routes/dorm_assignments.route.js'
 import feedbackRouter from './routes/feedbacks.route.js'
+import gradeRouter from './routes/grades.route.js'
 
 app.use('/user', userRouter);
 app.use('/student', studentRouter);
@@ -102,6 +103,7 @@ app.use('/dormroom' , dormRoomRouter)
 app.use('/dormbed', dormbedRouter)
 app.use('/dormassignment' , dormAssignmentRouter)
 app.use('/feedback' , feedbackRouter)
+app.use('/grade', gradeRouter)
 
 
 
