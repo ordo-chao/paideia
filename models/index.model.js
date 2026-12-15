@@ -12,7 +12,7 @@ import DormRooms from './dorm_rooms.model.js';
 import Dormitorys from './dormitorys.model.js';
 import DynamicQuestions from './dynamic_question.model.js';
 import Enrollments from './enrollments.model.js';
-import Feedback from './feedback.model.js';
+import Feedbacks from './feedback.model.js';
 import Grade from './grade.model.js';
 import LearningMaterial from './learning_material.model.js';
 import MaterialView from './material_view.model.js';
@@ -484,6 +484,49 @@ Terms.hasMany(DormAssignments, {
   onDelete: 'CASCADE',
 });
 
+/* ---------------- Feedbacks relationships ---------------- */
+
+// Feedbacks ↔ Grade
+Feedbacks.belongsTo(Grade, {
+  foreignKey: 'grade_id',
+  as: 'grade',
+  onDelete: 'CASCADE',
+});
+
+Grade.hasMany(Feedbacks, {
+  foreignKey: 'grade_id',
+  as: 'feedbackss',
+  onDelete: 'CASCADE',
+});
+
+
+// Feedbacks ↔ Submissions
+Feedbacks.belongsTo(Submissions, {
+  foreignKey: 'submission_id',
+  as: 'submission',
+  onDelete: 'CASCADE',
+});
+
+Submissions.hasMany(Feedbacks, {
+  foreignKey: 'submission_id',
+  as: 'feedbackss',
+  onDelete: 'CASCADE',
+});
+
+
+// Feedbacks ↔ Users
+Feedbacks.belongsTo(Users, {
+  foreignKey: 'user_id',
+  as: 'teacher',
+  onDelete: 'CASCADE',
+});
+
+Users.hasMany(Feedbacks, {
+  foreignKey: 'user_id',
+  as: 'feedbackss',
+  onDelete: 'CASCADE',
+});
+
 
 export {
   AcademicYears,
@@ -500,7 +543,7 @@ export {
   Dormitorys,
   DynamicQuestions,
   Enrollments,
-  Feedback,
+  Feedbacks,
   Grade,
   LearningMaterial,
   MaterialView,
