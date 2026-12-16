@@ -15,10 +15,12 @@ if (!encodedServiceAccount) {
 // Decode Base64 service account
 let serviceAccount;
 
+
 try {
   serviceAccount = JSON.parse(
     Buffer.from(encodedServiceAccount, 'base64').toString('utf-8')
   );
+  
 } catch (error) {
   throw new Error(
     `Failed to decode Firebase service account: ${error.message}`

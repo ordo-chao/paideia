@@ -1,5 +1,6 @@
 import adminAuth from '../config/firebase.config.js';
 import { generateToken } from '../utils/jwt.util.js';
+
 import {
   getUserByIdRepository,
   findUserByEmailRepository,
@@ -12,14 +13,9 @@ export const googleLoginService = async (idToken) => {
     throw error;
   }
 
-  // Verify Firebase ID token
   const decodedToken = await adminAuth.verifyIdToken(idToken, true);
 
-  const {
-    uid,
-    email,
-    email_verified,
-  } = decodedToken;
+  const { email, email_verified } = decodedToken;
 
   if (!email || !email_verified) {
     const error = new Error(
@@ -30,7 +26,6 @@ export const googleLoginService = async (idToken) => {
     throw error;
   }
 
-  // Find existing user by email
   const existingUser = await findUserByEmailRepository(email);
 
   if (!existingUser) {
@@ -42,7 +37,7 @@ export const googleLoginService = async (idToken) => {
     throw error;
   }
 
-  // Retrieve complete user record
+  // 4. Retrieve complete user
   const user = await getUserByIdRepository(existingUser.id);
 
   if (!user) {
@@ -51,13 +46,7 @@ export const googleLoginService = async (idToken) => {
     throw error;
   }
 
-  // Generate application JWT
-  const accessToken = generateToken(user.id);
+  const token = await generateToken(user);
 
-  return {
-    success: true,
-    message: 'Google authentication successful.',
-    accessToken,
-    user,
-  };
+  return {...user.dataValues  , token};
 };
