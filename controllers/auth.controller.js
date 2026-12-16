@@ -19,6 +19,13 @@ export const googleLoginController = async (req, res) => {
 
   } catch (error) {
 
+  req.log?.error({
+    message: error.message,
+    code: error.code,
+    name: error.name,
+    stack: error.stack,
+  }, 'Google authentication failed');
+
     return res.status(error.statusCode || 500).json({
       success: false,
       message: error.statusCode

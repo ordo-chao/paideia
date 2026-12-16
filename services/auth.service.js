@@ -7,6 +7,8 @@ import {
 } from '../repositories/users.repository.js';
 
 export const googleLoginService = async (idToken) => {
+  console.log('[Google Auth] Starting authentication');
+
   if (!idToken) {
     const error = new Error('Firebase ID token is required.');
     error.statusCode = 401;
@@ -18,10 +20,7 @@ export const googleLoginService = async (idToken) => {
   const { email, email_verified } = decodedToken;
 
   if (!email || !email_verified) {
-    const error = new Error(
-      'A verified Google email address is required.'
-    );
-
+    const error = new Error('A verified Google email address is required.');
     error.statusCode = 403;
     throw error;
   }
@@ -32,7 +31,6 @@ export const googleLoginService = async (idToken) => {
     const error = new Error(
       'No account found with this Google email. Please register first.'
     );
-
     error.statusCode = 404;
     throw error;
   }
