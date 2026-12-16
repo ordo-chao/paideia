@@ -1,5 +1,6 @@
 import adminAuth from '../config/firebase.config.js';
 import { generateToken } from '../utils/jwt.util.js';
+
 import {
   getUserByIdRepository,
   findUserByEmailRepository,
@@ -14,25 +15,15 @@ export const googleLoginService = async (idToken) => {
     throw error;
   }
 
-  console.log('[Google Auth] Verifying Firebase token');
-
   const decodedToken = await adminAuth.verifyIdToken(idToken, true);
 
-  console.log('[Google Auth] Firebase token verified');
-
-  const {
-    uid,
-    email,
-    email_verified,
-  } = decodedToken;
+  const { email, email_verified } = decodedToken;
 
   if (!email || !email_verified) {
     const error = new Error('A verified Google email address is required.');
     error.statusCode = 403;
     throw error;
   }
-
-  console.log('[Google Auth] Looking up user:', email);
 
   const existingUser = await findUserByEmailRepository(email);
 
@@ -44,8 +35,7 @@ export const googleLoginService = async (idToken) => {
     throw error;
   }
 
-  console.log('[Google Auth] Existing user found:', existingUser.id);
-
+  // 4. Retrieve complete user
   const user = await getUserByIdRepository(existingUser.id);
 
   if (!user) {
@@ -54,16 +44,7 @@ export const googleLoginService = async (idToken) => {
     throw error;
   }
 
-  console.log('[Google Auth] Generating application JWT');
+  const token = await generateToken(user);
 
-  const accessToken = generateToken(user.id);
-
-  console.log('[Google Auth] Authentication successful');
-
-  return {
-    success: true,
-    message: 'Google authentication successful.',
-    accessToken,
-    user,
-  };
+  return {...user.dataValues  , token};
 };
