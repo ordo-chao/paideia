@@ -6,7 +6,7 @@ import {
   getUserService,
   getUsersService,
 } from '../services/users.service.js';
-import {generateToken} from '../utils/jwt.util.js'
+
 
 
 export const createUserController = async (req, res) => {
@@ -101,10 +101,9 @@ export const loginUserController = async (req, res) => {
     const { email, password } = req.body;
     
     const user = await loginUserService(email, password );
-    const JWTToken = await generateToken(user);
 
     req.log.info({ userId: req.params.id }, 'User logged in');
-    res.status(200).json({...user  , token: JWTToken});
+    res.status(200).json(user);
 
   } catch (error) {
     req.log.error({ err: error })

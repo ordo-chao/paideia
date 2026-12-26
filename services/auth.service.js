@@ -1,14 +1,17 @@
+import { randomUUID } from "crypto";
+
 import adminAuth from '../config/firebase.config.js';
-import { generateToken } from '../utils/jwt.util.js';
 
 import {
   getUserByIdRepository,
   findUserByEmailRepository,
 } from '../repositories/users.repository.js';
 
-export const googleLoginService = async (idToken) => {
-  console.log('[Google Auth] Starting authentication');
+import { hash } from '../utils/bcrypt.util.js';
+import { generateToken, generateRefreshToken } from '../utils/jwt.util.js'
+import { createUserSessionService } from '../services/user_sessions.service.js'
 
+export const googleLoginService = async (idToken) => {
   if (!idToken) {
     const error = new Error('Firebase ID token is required.');
     error.statusCode = 401;
@@ -20,7 +23,10 @@ export const googleLoginService = async (idToken) => {
   const { email, email_verified } = decodedToken;
 
   if (!email || !email_verified) {
-    const error = new Error('A verified Google email address is required.');
+    const error = new Error(
+      'A verified Google email address is required.'
+    );
+
     error.statusCode = 403;
     throw error;
   }
@@ -31,6 +37,7 @@ export const googleLoginService = async (idToken) => {
     const error = new Error(
       'No account found with this Google email. Please register first.'
     );
+
     error.statusCode = 404;
     throw error;
   }
@@ -43,8 +50,14 @@ export const googleLoginService = async (idToken) => {
     error.statusCode = 404;
     throw error;
   }
+  
+    const access_token = generateToken(user);
+    const session_id = randomUUID();
+    const refresh_token = generateRefreshToken(user , session_id)
+  
+    // Hash password
+    const token_hash = await hash(refresh_token);
+    await createUserSessionService(user.id,session_id, token_hash)
 
-  const token = await generateToken(user);
-
-  return {...user.dataValues  , token};
+  return {...user.dataValues  , access_token, refresh_token};
 };

@@ -2,10 +2,10 @@ import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
 import sequelize from './utils/db.util.js';
-import path from 'path';
 import pinoHttp from 'pino-http';
 import './models/index.model.js';
 import { logger } from './utils/logger.util.js';
+import pinoHttpOptions from './utils/pino.util.js'
 const log = logger.child({});
 dotenv.config();
 
@@ -16,38 +16,8 @@ const app = express();
 app.set('trust proxy', 1);
 app.use(cors());
 app.use(express.json());
-
-// Only use pino-pretty when running in a real terminal (local dev)
-const pinoHttpOptions = {
-  serializers: {
-    req(req) {
-      return { method: req.method, url: req.url };
-    },
-    res(res) {
-      return { statusCode: res.statusCode };
-    },
-    err(err) {
-      return { type: err.type, message: err.message };
-    },
-  },
-  autoLogging: false,
-};
-
-if (process.stdout.isTTY) {
-  pinoHttpOptions.transport = {
-    target: 'pino-pretty',
-    options: {
-      colorize: true,
-      translateTime: 'SYS:standard',
-      ignore: 'pid,hostname',
-      singleLine: true,
-    },
-  };
-}
-
 app.use(pinoHttp(pinoHttpOptions));
 
-app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));
 
 app.get("/", (req, res) => {
   res.status(200).json({});
@@ -79,6 +49,7 @@ import dormAssignmentRouter from './routes/dorm_assignments.route.js'
 import feedbackRouter from './routes/feedbacks.route.js'
 import gradeRouter from './routes/grades.route.js'
 import authRouter from './routes/auth.router.js'
+import sessionRouter from './routes/user_sessions.route.js'
 
 app.use('/user', userRouter);
 app.use('/student', studentRouter);
@@ -106,6 +77,7 @@ app.use('/dormassignment' , dormAssignmentRouter)
 app.use('/feedback' , feedbackRouter)
 app.use('/grade', gradeRouter)
 app.use('/auth', authRouter)
+app.use('/session' , sessionRouter)
 
 
 

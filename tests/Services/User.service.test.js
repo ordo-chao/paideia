@@ -12,13 +12,13 @@ const mockUserRepo = {
   getUsersRepository: jest.fn(),
 };
 
-const mockComparePassword = jest.fn();
-const mockHashPassword = jest.fn();
+const mockcompareHash = jest.fn();
+const mockhash = jest.fn();
 
 jest.unstable_mockModule('../../Repositories/User.repository.js', () => mockUserRepo);
 jest.unstable_mockModule('../../Utils/bcrypt.js', () => ({
-  comparePassword: mockComparePassword,
-  hashPassword: mockHashPassword,
+  compareHash: mockcompareHash,
+  hash: mockhash,
 }));
 
 // ---- Import the service AFTER mocking ----
@@ -77,14 +77,14 @@ test('service is wired to the mocked repository', async () => {
 describe('createUserService', () => {
   it('creates a user, hashes password, and strips password from result', async () => {
     mockUserRepo.checkDeletedUserRepository.mockResolvedValue(null);
-    mockHashPassword.mockResolvedValue('hashed-pw');
+    mockhash.mockResolvedValue('hashed-pw');
     const created = makeUserInstance({ id: 1, ...validPayload, password: 'hashed-pw' });
     mockUserRepo.createUserRepository.mockResolvedValue(created);
 
     const result = await createUserService(validPayload);
 
     expect(mockUserRepo.checkDeletedUserRepository).toHaveBeenCalledWith('alice@test.com');
-    expect(mockHashPassword).toHaveBeenCalledWith('plainpw');
+    expect(mockhash).toHaveBeenCalledWith('plainpw');
     expect(mockUserRepo.createUserRepository).toHaveBeenCalledWith({
       email: 'alice@test.com',
       first_name: 'Alice',
@@ -144,7 +144,7 @@ describe('createUserService', () => {
       statusCode: 400,
     });
 
-    expect(mockHashPassword).not.toHaveBeenCalled();
+    expect(mockhash).not.toHaveBeenCalled();
     expect(mockUserRepo.createUserRepository).not.toHaveBeenCalled();
   });
 
@@ -164,7 +164,7 @@ describe('createUserService', () => {
   it('accepts every valid role', async () => {
     for (const role of ['admin', 'teacher', 'student', 'parent', 'staff']) {
       mockUserRepo.checkDeletedUserRepository.mockResolvedValue(null);
-      mockHashPassword.mockResolvedValue('hashed');
+      mockhash.mockResolvedValue('hashed');
       mockUserRepo.createUserRepository.mockResolvedValue(
         makeUserInstance({ id: 1, ...validPayload, role, password: 'hashed' })
       );
@@ -251,12 +251,12 @@ describe('loginUserService', () => {
       active: true,
     });
     mockUserRepo.getUserPasswordRepository.mockResolvedValue(user);
-    mockComparePassword.mockResolvedValue(true);
+    mockcompareHash.mockResolvedValue(true);
 
     const result = await loginUserService('a@test.com', 'plain');
 
     expect(mockUserRepo.getUserPasswordRepository).toHaveBeenCalledWith('a@test.com');
-    expect(mockComparePassword).toHaveBeenCalledWith('plain', 'hashed');
+    expect(mockcompareHash).toHaveBeenCalledWith('plain', 'hashed');
     expect(user.save).toHaveBeenCalledWith({ hooks: false });
     expect(user.last_seen).toBeInstanceOf(Date);
     expect(result).not.toHaveProperty('password');
@@ -271,7 +271,7 @@ describe('loginUserService', () => {
       active: false,
     });
     mockUserRepo.getUserPasswordRepository.mockResolvedValue(user);
-    mockComparePassword.mockResolvedValue(true);
+    mockcompareHash.mockResolvedValue(true);
 
     await loginUserService('a@test.com', 'plain');
 
@@ -287,7 +287,7 @@ describe('loginUserService', () => {
       statusCode: 404,
     });
 
-    expect(mockComparePassword).not.toHaveBeenCalled();
+    expect(mockcompareHash).not.toHaveBeenCalled();
   });
 
   it('throws 400 when password is null and user is inactive', async () => {
@@ -305,7 +305,7 @@ describe('loginUserService', () => {
       statusCode: 400,
     });
 
-    expect(mockComparePassword).not.toHaveBeenCalled();
+    expect(mockcompareHash).not.toHaveBeenCalled();
   });
 
   it('throws 401 when password does not match', async () => {
@@ -316,7 +316,7 @@ describe('loginUserService', () => {
       active: true,
     });
     mockUserRepo.getUserPasswordRepository.mockResolvedValue(user);
-    mockComparePassword.mockResolvedValue(false);
+    mockcompareHash.mockResolvedValue(false);
 
     await expect(loginUserService('a@test.com', 'wrong')).rejects.toMatchObject({
       message: 'Invalid credentials',

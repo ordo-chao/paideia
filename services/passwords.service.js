@@ -12,7 +12,7 @@ import {
   updateUserRepository
 } from '../repositories/users.repository.js';
 
-import { hashPassword } from '../utils/bcrypt.util.js'
+import { hash } from '../utils/bcrypt.util.js'
 
 
 
@@ -58,7 +58,7 @@ export const updatePasswordService = async (data) => {
 
   const hashedPassword = (password === null || password === undefined)
     ? null
-    : await hashPassword(password);
+    : await hash(password);
 
   const user = await updateUserRepository(tokenData.user_id, {
     password: hashedPassword
