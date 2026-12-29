@@ -10,11 +10,11 @@ const mockUserService = {
   getUsersService: jest.fn(),
 };
 
-const mockGenerateToken = jest.fn();
+const mockgenerateAccessToken = jest.fn();
 
 jest.unstable_mockModule('../../Services/User.service.js', () => mockUserService);
 jest.unstable_mockModule('../../Utils/JWT.js', () => ({
-  generateToken: mockGenerateToken,
+  generateAccessToken: mockgenerateAccessToken,
 }));
 
 // ---- Import controller AFTER mocking ----
@@ -270,7 +270,7 @@ describe('loginUserController', () => {
     const user = { id: '1', email: 'a@test.com' };
     const token = 'jwt.token.value';
     mockUserService.loginUserService.mockResolvedValue(user);
-    mockGenerateToken.mockResolvedValue(token);
+    mockgenerateAccessToken.mockResolvedValue(token);
 
     const req = makeReq({ body: { email: 'a@test.com', password: 'pw' } });
     const res = makeRes();
@@ -281,7 +281,7 @@ describe('loginUserController', () => {
       'a@test.com',
       'pw'
     );
-    expect(mockGenerateToken).toHaveBeenCalledWith(user);
+    expect(mockgenerateAccessToken).toHaveBeenCalledWith(user);
     expect(res.status).toHaveBeenCalledWith(200);
     expect(res.json).toHaveBeenCalledWith({ ...user, token });
   });
@@ -299,12 +299,12 @@ describe('loginUserController', () => {
 
     expect(res.status).toHaveBeenCalledWith(401);
     expect(res.json).toHaveBeenCalledWith({ message: 'Invalid credentials' });
-    expect(mockGenerateToken).not.toHaveBeenCalled();
+    expect(mockgenerateAccessToken).not.toHaveBeenCalled();
   });
 
   it('returns 500 when token generation fails', async () => {
     mockUserService.loginUserService.mockResolvedValue({ id: '1' });
-    mockGenerateToken.mockRejectedValue(new Error('jwt fail'));
+    mockgenerateAccessToken.mockRejectedValue(new Error('jwt fail'));
 
     const req = makeReq({ body: { email: 'a@test.com', password: 'pw' } });
     const res = makeRes();

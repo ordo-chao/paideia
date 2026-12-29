@@ -75,3 +75,13 @@ export const revokeAllUserSessionsRepository = async (user_id) => {
     throw error;
   }
 };
+
+export const updateUserSessionRepository = async (id, data, transaction) => {
+  return await UserSession.update(
+    data,
+    {
+      where: { id },
+      transaction
+    }
+  );
+};

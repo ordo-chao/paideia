@@ -17,7 +17,7 @@ import { createParentService, deleteParentService } from './parents.service.js';
 import { createAdminService, deleteAdminService } from '../services/admins.service.js'
 
 import { compareHash, hash } from '../utils/bcrypt.util.js';
-import { generateToken, generateRefreshToken } from '../utils/jwt.util.js'
+import { generateAccessToken, generateRefreshToken } from '../utils/jwt.util.js'
 import { createUserSessionService } from '../services/user_sessions.service.js'
 
 
@@ -193,7 +193,7 @@ export const loginUserService = async (email, password) => {
 
   const { password: _, ...userWithoutPassword } = user.toJSON();
 
-  const access_token = generateToken(userWithoutPassword);
+  const access_token = generateAccessToken(userWithoutPassword);
 
   const session_id = randomUUID();
   const refresh_token = generateRefreshToken(userWithoutPassword , session_id)

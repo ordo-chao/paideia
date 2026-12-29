@@ -83,8 +83,6 @@ export const updateEnrollmentsService = async (id , data) => {
       throw err;
     }
 
-    console.log(data);
-
     const enrollment = await updateEnrollmentsRepository(id , {student_id , class_stream_id , status});
     return enrollment;
 }

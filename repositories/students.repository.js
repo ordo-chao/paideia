@@ -5,7 +5,6 @@ export const createStudentRepository = async (data) => {
     const student = await Student.create(data);
     return student;
   } catch (error) {
-    console.log(error)
     throw error;
   }
 }

@@ -14,7 +14,7 @@
     "migrate:down": "node-pg-migrate down",
     "migrate:create": "node-pg-migrate create",
     "migrate:redo": "node-pg-migrate down && node-pg-migrate up",
-    "db:reset": "node scripts/dev-reset.js"
+    "db:reset": "node scripts/dev-reset.script.js"
   },
   "type": "module",
   "author": "",

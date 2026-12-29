@@ -1,4 +1,4 @@
-import { googleLoginService } from '../services/auth.service.js';
+import { googleLoginService , refreshUserSessionService } from '../services/auth.service.js';
 
 export const googleLoginController = async (req, res) => {
   try {
@@ -19,13 +19,6 @@ export const googleLoginController = async (req, res) => {
 
   } catch (error) {
 
-  req.log?.error({
-    message: error.message,
-    code: error.code,
-    name: error.name,
-    stack: error.stack,
-  }, 'Google authentication failed');
-
     return res.status(error.statusCode || 500).json({
       success: false,
       message: error.statusCode
@@ -33,4 +26,24 @@ export const googleLoginController = async (req, res) => {
         : 'Google authentication failed. Please try again.',
     });
   }
+};
+
+export const refreshUserSessionController = async (req, res) => {
+    try {
+        const { refreshToken } = req.body;
+
+        const tokens = await refreshUserSessionService(refreshToken);
+
+            req.log.info({ userId: req.params.id }, 'Session refreshed successfully');
+        return res.status(200).json({
+            message: "Session refreshed successfully",
+            ...tokens
+        });
+
+    } catch (error) {
+      req.log.error({ err:  error.message })
+        return res.status(401).json({
+            message: error.message
+        });
+    }
 };

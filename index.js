@@ -88,7 +88,6 @@ app.listen(PORT, async () => {
     log.info("Models synced...");
     log.info(`Server running on port ${PORT}`);
   } catch (error) {
-    console.error(error);
     log.error("Database error:", error);
   }
 });

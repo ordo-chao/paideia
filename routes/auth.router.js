@@ -1,6 +1,7 @@
 import express from "express";
 import {
-  googleLoginController
+  googleLoginController,
+  refreshUserSessionController
 } from "../controllers/auth.controller.js"
 
 
@@ -9,6 +10,7 @@ import {globalRateLimiter} from "../middleware/rate_limiter.middleware.js"
 router.use(globalRateLimiter)
 
 router.post("/google", googleLoginController);
+router.post("/refresh",refreshUserSessionController );
 
 
 export default router;
