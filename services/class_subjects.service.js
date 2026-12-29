@@ -16,8 +16,6 @@ export const createClassSubjectsService = async (data) => {
     const {class_stream_id , subject_id , periods_per_week , teacher_id , minutes_per_period
      } = data
 
-     console.log(data)
-
     // make sure level_order is a number
       if (typeof periods_per_week !== 'number') {
       const err = new Error('Invalid periods_per_week');
@@ -40,8 +38,6 @@ export const createClassSubjectsService = async (data) => {
       throw err;
     }
 
-    console.log(classsteamexists)
-
     // check if academic level exists
     const subjectexist = await getSubjectsByIdRepository(subject_id);
 
@@ -50,7 +46,6 @@ export const createClassSubjectsService = async (data) => {
       err.statusCode = 404;
       throw err;
     }
-    console.log(subjectexist)
 
     const checkteacher = await getTeacherByIdRepository(teacher_id);
     if(!checkteacher) {
@@ -59,7 +54,6 @@ export const createClassSubjectsService = async (data) => {
       throw err;
     }
 
-    console.log(checkteacher)
 
     // Create Class level
     const classsubject = await createClassSubjectsRepository({class_stream_id , subject_id , periods_per_week , teacher_id , minutes_per_period });

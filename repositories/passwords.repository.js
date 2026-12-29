@@ -19,7 +19,6 @@ export const createTokenRepository = async (data) => {
 
     return token;
   } catch (error) {
-    console.error('Error creating token:', error);
     throw error;
   }
 };
@@ -42,7 +41,6 @@ export const createVerificationRepository = async (data) => {
     return token;
 
   } catch (error) {
-    console.error('Error creating token:', error);
     throw error;
   }
 }

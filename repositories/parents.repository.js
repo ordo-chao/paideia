@@ -6,7 +6,6 @@ export const createParentRepository = async (data) => {
     const parent = await Parent.create(data);
     return parent;
   } catch (error) {
-    console.log(error)
     throw error;
   }
 }
@@ -118,7 +117,6 @@ export const assignChildrenRepository = async (data) => {
     const guardian = await Guardian.create(data);
     return guardian;
   } catch (error) {
-    console.log(error)
     throw error;
   }
 }

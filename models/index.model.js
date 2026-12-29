@@ -29,6 +29,7 @@ import Terms from './terms.model.js';
 import Users from './users.model.js';
 import ParentStudent from './parent_student.model.js';
 import Token from './token.model.js'
+import UserSessions from './user_sessions.model.js'
 
 /* ---------------- Users ↔ role tables ---------------- */
 
@@ -612,6 +613,18 @@ Teachers.hasMany(Grades, {
   onDelete: 'SET NULL',
 });
 
+UserSessions.belongsTo(Users, {
+  foreignKey: 'user_id',
+  as: 'session',
+  onDelete: 'SET NULL',
+});
+
+Users.hasMany(UserSessions, {
+  foreignKey: 'user_id',
+  as: 'user',
+  onDelete: 'SET NULL',
+});
+
 
 
 export {
@@ -645,5 +658,6 @@ export {
   Terms,
   Users,
   ParentStudent,
-  Token
+  Token,
+  UserSessions
 };

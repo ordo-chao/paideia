@@ -20,9 +20,9 @@ const mockVerifyToken = jest.fn((req, res, next) => {
 jest.unstable_mockModule('../../Controllers/User.controller.js', () => mockControllers);
 jest.unstable_mockModule('../../Utils/JWT.js', () => ({
   verifyToken: mockVerifyToken,
-  // If your JWT.js exports other things (generateToken, etc.), add them here
+  // If your JWT.js exports other things (generateAccessToken, etc.), add them here
   // or the router import will fail.
-  generateToken: jest.fn(),
+  generateAccessToken: jest.fn(),
 }));
 
 // ---- Import router AFTER mocking ----

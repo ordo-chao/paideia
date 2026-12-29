@@ -25,7 +25,7 @@ export async function sendNotification(payload) {
     );
 
   } catch (error) {
-    console.error('Error sending notification:', error);
+    throw error
   } finally {
     if (channel) await channel.close();
     if (connection) await connection.close();
