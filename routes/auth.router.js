@@ -1,8 +1,7 @@
 import express from "express";
 import {
   googleLoginController,
-  refreshUserSessionController,
-  microsoftLoginContoller
+  refreshUserSessionController
 } from "../controllers/auth.controller.js"
 
 
@@ -11,7 +10,6 @@ import {globalRateLimiter} from "../middleware/rate_limiter.middleware.js"
 router.use(globalRateLimiter)
 
 router.post("/google", googleLoginController);
-router.post("/microsoft", microsoftLoginContoller);
 router.post("/refresh",refreshUserSessionController );
 
 
